@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white d-flex justify-content-between">
+            <h5 class="mb-0"><i class="bi bi-person-gear me-2"></i>Assign Teachers to Classes</h5>
+            <a href="/admin" class="btn btn-light btn-sm"><i class="bi bi-arrow-left"></i> Back</a>
+        </div>
+        <div class="card-body">
+            <form method="POST" class="row g-2 mb-4">
+                <div class="col-md-5">
+                    <select name="class_id" class="form-select" required>
+                        <option value="">Select Class</option>
+                        {% for c in classes %}
+                            <option value="{{ c.class_id }}">{{ c.class_name }} ({{ c.department }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <select name="teacher_id" class="form-select" required>
+                        <option value="">Select Teacher</option>
+                        {% for t in teachers %}
+                            <option value="{{ t.user_id }}">{{ t.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100">Assign</button>
+                </div>
+            </form>
+
+            <h6 class="fw-bold mb-3">Current Assignments</h6>
+            <table id="assignTable" class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr><th>#</th><th>Class</th><th>Teacher</th></tr>
+                </thead>
+                <tbody>
+                    {% for a in assignments %}
+                    <tr><td>{{ a.id }}</td><td>{{ a.class_name }}</td><td>{{ a.teacher_name }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+<script>
+$(document).ready(() => $('#assignTable').DataTable());
+</script>
+
+{% endblock %}
